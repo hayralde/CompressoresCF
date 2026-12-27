@@ -179,7 +179,8 @@ window.DATA = {
       leituras: [
         { data: "2026-10-14", horas: 5406 },
         { data: "2026-11-04", horas: 5904, carga: 5900, partidas: 340 },
-        { data: "2026-11-10", horas: 6052 }   // OS 5880
+        { data: "2026-11-10", horas: 6052 },   // OS 5880
+        { data: "2026-12-27", horas: 6230, carga: 6225, partidas: 368 }   // foto do visor
       ] },
     { id: "C2", tag: "CPS-14Q002", cor: "#2563eb", modelo: "GA110VSD+", serie: "BQR144248",
       bloqueio: { motivo: "Ventilador com bobinas abertas; sem mangueira de descarga", ate: ["c2vt", "c2mg"] },
@@ -187,15 +188,17 @@ window.DATA = {
         { data: "2026-10-14", horas: 5651 },
         { data: "2026-11-04", horas: 6149, carga: 6148, partidas: 449 },
         { data: "2026-11-10", horas: 6181 },  // OS 5878
-        { data: "2026-12-22", horas: 6181, carga: 6179 }   // OS 6054
+        { data: "2026-12-22", horas: 6181, carga: 6179 },   // OS 6054
+        { data: "2026-12-27", horas: 6303, carga: 6301, partidas: 479 }   // foto do visor
       ] },
     { id: "C3", tag: "CPS-14Q003", cor: "#16a34a", modelo: "GA110VSD+", serie: "BQR145196",
       leituras: [
         { data: "2026-10-14", horas: 6557 },
-        { data: "2026-11-04", horas: 6579, carga: 6575, partidas: 713 }
+        { data: "2026-11-04", horas: 6579, carga: 6575, partidas: 713 },
+        { data: "2026-12-27", horas: 7703, carga: 7698, partidas: 730 }   // foto do visor
       ] },
     { id: "C4", tag: "CPS-14Q004", cor: "#d97706", novo: true, modelo: "a confirmar", serie: "—",
-      leituras: [] }   // equipamento novo: start-up incompleto, em stand-by (ver "c4" abaixo)
+      leituras: [{ data: "2026-12-27", horas: 925, carga: 924, partidas: 95 }] }   // equipamento novo, em operação desde 06/11 (ver "c4" abaixo); leitura da foto do visor
   ],
 
   // Situação do compressor 04 (fonte: grupo com o fornecedor, até 03/11/2026)
