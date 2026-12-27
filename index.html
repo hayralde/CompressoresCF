@@ -5,99 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
 <title>Compressores Casa de Força</title>
-<meta name="description" content="Plano de manutenção dos compressores da Casa de Força: o que fazer, quando e qual é a próxima ação.">
+<meta name="description" content="Compressores da Casa de Força: horas de cada um e o que fazer.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-dasharray='70 100' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap top-in">
-    <div class="brand">
-      <span class="logo" aria-hidden="true"></span>
-      <div>
-        <b>Compressores · Casa de Força</b>
-        <small id="hoje">—</small>
-      </div>
-    </div>
-    <nav class="nav" id="mnav" aria-label="Abas">
-      <a href="#resumo" data-mt="resumo" class="on">Agora</a>
-      <a href="#pC1" data-mt="C1">C1</a>
-      <a href="#pC2" data-mt="C2">C2</a>
-      <a href="#pC3" data-mt="C3">C3</a>
-      <a href="#pC4" data-mt="C4">C4</a>
-      <a href="#geral" data-mt="geral">Geral</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <div class="mp on" data-mp="resumo">
-
-  <section id="resumo" class="sec">
-    <div id="hero"></div>
-    <div id="seguinte"></div>
-    <div id="estado" class="estado"></div>
-  </section>
-
-  </div>
-
-  <section class="mp" data-mp="C1" id="pC1"><div id="cmp-C1"></div></section>
-  <section class="mp" data-mp="C2" id="pC2"><div id="cmp-C2"></div></section>
-  <section class="mp" data-mp="C3" id="pC3"><div id="cmp-C3"></div></section>
-  <section class="mp" data-mp="C4" id="pC4"><div id="cmp-C4"></div><div id="c4Box"></div></section>
-
-  <div class="mp" data-mp="geral" id="geral">
-  <h2 class="h-list" style="margin-top:4px">Geral · todos os compressores</h2>
-  <details id="plano" class="blk">
-    <summary><span>Cronograma de manutenção <small>manual Atlas Copco + rotinas PMOC</small></span><b class="bdg" id="bPlano"></b></summary>
-    <div class="blk-b" id="planoBox"></div>
-  </details>
-
-  <details id="pecas" class="blk">
-    <summary><span>Peças pendentes <small>(levantadas pelo técnico)</small></span><b class="bdg" id="bPecas"></b></summary>
-    <div class="blk-b" id="pecasBox"></div>
-  </details>
-
-  <details id="achados" class="blk">
-    <summary><span>Achados da última revisão <small>(relatório de 4000 h, jun/2026)</small></span><b class="bdg" id="bAchados"></b></summary>
-    <div class="blk-b" id="achadosBox"></div>
-  </details>
-
-  <details id="fluxo" class="blk">
-    <summary><span>Revisão de 8000 h <small>(C1, C2 e C3 · Serviço B: orçamento → aprovação → pedido → empresa)</small></span><b class="bdg" id="bFluxo"></b></summary>
-    <div class="blk-b">
-      <div id="tabs" class="tabs" role="tablist"></div>
-      <div id="etapas"></div>
-    </div>
-  </details>
-
-  <details id="grafico" class="blk">
-    <summary><span>Horas e rodízio</span><b class="bdg" id="bHoras"></b></summary>
-    <div class="blk-b">
-      <div class="card chart-card">
-        <div id="legenda" class="legenda"></div>
-        <div id="chart"></div>
-      </div>
-      <div id="dica" class="note"></div>
-      <div class="sec-h row" style="margin-top:18px">
-        <div><h3 style="margin:0">Rodízio semanal</h3><p>Dois ligados, um descansando.</p></div>
-        <button class="btn ghost" id="btnPassadas">Mostrar semanas passadas</button>
-      </div>
-      <div id="rod" class="rod"></div>
-    </div>
-  </details>
-
-  </div>
-
-</main>
-
-<footer class="wrap foot">
-  Última leitura: 22/12/2026 (C2). Projeção: 24 h/dia por compressor ligado. Cronograma do fabricante: manual Atlas Copco, seção 6.1.
-</footer>
-
-<script src="data.js"></script>
-<script src="app.js"></script>
+<header class="top"><div class="wrap"><a href="#" class="brand">Compressores · Casa de Força</a><small id="hoje"></small></div></header>
+<main class="wrap" id="app"></main>
+<div id="toast" class="toast" hidden><span>Marcado como feito.</span><button type="button" id="undo">Desfazer</button></div>
+<footer class="wrap foot" id="foot"></footer>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
