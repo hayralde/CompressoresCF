@@ -123,7 +123,8 @@ window.DATA = {
       { d: "2026-11-06", k: "obs", t: "Radiador muito sujo; limpeza geral feita e óleo completado, mas continuou desarmando. Filtro de ar encharcado de óleo (puxou óleo por causa dos desarmes)", f: "Chat Casa de Força" },
       { d: "2026-11-09", k: "obs", t: "Mais de 12 desarmes por temperatura no dia, vistos no monitoramento da Supertec", f: "Chat Casa de Força" },
       { d: "2026-11-10", k: "corr", t: "Desarme por temperatura do elemento (120 °C). Ventilador com bobinas abertas, mangueira de descarga retirada e instalada no C4. Deixado bloqueado e fora de operação. Filtro de ar trocado", f: "OS 5878" },
-      { d: "2026-11-12", k: "serv", t: "Limpeza dos resfriadores pela empresa Climavolts", f: "Informado pelo PCM" }
+      { d: "2026-11-12", k: "serv", t: "Limpeza dos resfriadores pela empresa Climavolts", f: "Informado pelo PCM" },
+      { d: "2026-12-22", k: "corr", t: "Substituídos o ventilador principal e a mangueira de descarga; C2 voltou a operar (6.181 h, 91 °C, 6,3 bar). Apontados: dreno vazando nos conectores, filtro de linha e filtro do cubículo elétrico saturados, sala suja", f: "OS 6054" }
     ],
     C3: [
       { d: "2026-06-19", k: "corr", t: "Visita corretiva (não foi o Serviço A): defletor de óleo solto e trincado, chapa de inox solta no reservatório, arraste de óleo. Defletor soldado pelo cliente; Supertec recomendou trocar separador e defletor. Filtro coalescente saturado e dreno queimado apontados", f: "Relatório OS 5223" },
@@ -145,10 +146,10 @@ window.DATA = {
   // sit: "peca" = já está numa proposta de peças · "cotar" = falta pedir cotação · "cliente" = ação da RRP · "feito" = resolvido
   // Visita de 10 e 11/11/2026 (OS Supertec 5878 C2, 5880 C1, 5881 C3): filtros de ar trocados nos três.
   bloqueioDesde: "2026-11-10",   // desde a visita, C2 parado: a projeção põe C1 e C3 ligados direto
-  pecasExec: { "962997": "2026-11-11", "962998": "2026-11-11", "962489": "2026-11-11" },
+  pecasExec: { "980739": "2026-12-22", "962997": "2026-11-11", "962998": "2026-11-11", "962489": "2026-11-11" },
   achados: [
-    { id: "c2vt", cmp: "C2", urg: true, t: "Ventilador principal com bobinas abertas; o compressor desarmou por temperatura (120 °C) e está BLOQUEADO e fora de operação desde 11/11 (OS 5878)", sit: "peca", pecaId: "980739", ref: "proposta 980739: R$ 55.130, entrega em 10 dias, válida até 13/12/2026. Aguarda aprovação, pedido e instalação" },
-    { id: "c2mg", cmp: "C2", t: "A mangueira de descarga do C2 foi retirada e instalada no compressor 04. O C2 está sem ela", sit: "cotar", resp: "Supertec", acao: "Mangueira do C2 está no C4. A da garantia (fábrica) ainda não tem data; definir com a Supertec se o C2 recebe mangueira nova ou a devolvida, e trocar o O-ring" },
+    { id: "c2vt", cmp: "C2", urg: true, t: "Ventilador principal com bobinas abertas; o compressor desarmou por temperatura (120 °C) e está BLOQUEADO e fora de operação desde 11/11 (OS 5878)", sit: "feito", pecaId: "980739", ref: "ventilador principal substituído em 22/12/2026 e C2 deixado em operação (OS 6054)" },
+    { id: "c2mg", cmp: "C2", t: "A mangueira de descarga do C2 foi retirada e instalada no compressor 04. O C2 está sem ela", sit: "feito", ref: "mangueira de descarga substituída em 22/12/2026 (OS 6054)" },
     { id: "q15", cmp: "C4", t: "O C4 desarmou por sobrecarga do ventilador (11/11). O ajuste do relé Q15 estava em 5 A e foi para 6 A; o manual pede 8,0 A", sit: "feito", ref: "disjuntor motor ajustado conforme o manual (8,0 A), informado pelo PCM; resolve o problema. Data do ajuste não informada" },
     { id: "tmp",  cmp: "C1,C2", t: "Desarmes por temperatura do elemento: C1 em 05/11 (trabalhando a 108 °C com ambiente de 40 °C) e C2 em 10/11 (120 °C). Resfriadores e ar sujos", sit: "feito", ref: "limpeza executada pela Climavolts em 12/11/2026 no C1, C2 e C3 (informado pelo PCM). Em 06/11 o radiador do C1 e do C2 estava muito sujo" },
     { id: "c1sb", cmp: "C1", t: "Smartbox queimada e dreno automático do trocador de calor queimado", sit: "feito", ref: "trocados em 11/11/2026 (OS 5880); antena Smartbox conectada à rede" },
@@ -157,13 +158,15 @@ window.DATA = {
     { id: "c3co", cmp: "C3", t: "Filtro coalescente saturado por causa do arraste de óleo", sit: "feito", ref: "filtro coalescente trocado em 11/11/2026 (OS 5881). Confirmar com a Supertec se é o kit UD430+ da proposta" },
     { id: "c3dr", cmp: "C3", t: "Dreno automático do secador queimado", sit: "feito", ref: "trocado em 21/09/2026 (OS 2026/3689, garantia)" },
     { id: "ar",   cmp: "C1,C2,C3", t: "Filtro de ar saturado (14/08 o técnico recomendou não operar o C3 até a troca)", sit: "feito", ref: "trocado nos três em 11/11/2026 (OS 5878, 5880 e 5881)" },
-    { id: "cub",  cmp: "C1,C2,C3", t: "Filtro do compartimento elétrico saturado em junho. O relatório não registra a troca", sit: "cotar", resp: "Supertec", acao: "Trocar o filtro do compartimento elétrico (item do Serviço A). Confirmado pelo PCM que ainda não foi resolvido: pedir cotação à Supertec" },
+    { id: "c2dn", cmp: "C2", t: "Conectores das mangueiras de dreno sem vedação: vazamento de condensado dentro e fora do equipamento (OS 6054, 22/12)", sit: "cotar", resp: "Supertec", acao: "Cotar e trocar 2 engates rápidos tipo bulkhead 8 mm" },
+    { id: "c2fl", cmp: "C2", t: "Filtro de linha saturado, resfriador sujo e evaporador e condensador do secador sujos (OS 6054, 22/12)", sit: "cliente", resp: "Manutenção", acao: "Limpar resfriador e secador e pedir a troca do filtro de linha" },
+    { id: "cub",  cmp: "C1,C2,C3", t: "Filtro do compartimento elétrico saturado em junho. O relatório não registra a troca", sit: "cotar", resp: "Supertec", acao: "Trocar o filtro do compartimento elétrico (item do Serviço A). Confirmado pelo PCM que ainda não foi resolvido: pedir cotação à Supertec. Na OS 6054 (22/12) o do C2 continuava saturado" },
     { id: "pod",  cmp: "C1,C2,C3", t: "Qualidade do ar aspirado: poluído, em todos. O manual manda encurtar as limpezas em ambiente com poeira", sit: "cliente", resp: "Manutenção" }
   ],
   responsavelPlano: "PCM",
   tarefas: [
     { id: "dia", rastrear: false, nome: "Ronda diária", acao: "Conferir nível de óleo, leituras no visor e se o dreno de condensado descarrega", dias: 1, per: "Diária", resp: "Operação", reg: "Anotar anormalidades", fonte: "Manual 6.1" },
-    { id: "leit", tipo: "leitura", nome: "Leitura do horímetro", acao: "Ler o horímetro e lançar no site", dias: 7, per: "Semanal", resp: "Operação", reg: "Horas, horas em carga e partidas", fonte: "Plano (base da projeção)" },
+    { id: "leit", tipo: "leitura", nome: "Leitura do horímetro", acao: "Ler o horímetro e informar ao PCM", dias: 7, per: "Semanal", resp: "Operação", reg: "Horas, horas em carga e partidas", fonte: "Plano (base da projeção)" },
     { id: "secad", nome: "Secador: condensador e dreno", acao: "Limpar o condensador do secador (aspirador e ar em baixa pressão) e testar o dreno", dias: 30, per: "Mensal", resp: "Manutenção", reg: "Limpeza feita, dreno OK", fonte: "Manual 6.1" },
     { id: "tri", nome: "Resfriadores e filtros", acao: "Limpar resfriadores, inspecionar o elemento do filtro de ar e os filtros do compartimento elétrico", dias: 90, per: "Trimestral", resp: "Manutenção", reg: "Estado dos elementos (OK ou trocar)", fonte: "Manual 6.1 (mais frequente se houver poeira)" },
     { id: "ud", rastrear: false, nome: "Elementos do filtro UD+", acao: "Trocar a cada 4.000 h, 12 meses ou perda de carga de 350 mbar. O manômetro não serve de indicador", dias: 365, per: "4.000 h / 12 meses", resp: "Supertec", reg: "Troca registrada no serviço", fonte: "Manual 6.10" },
@@ -183,7 +186,8 @@ window.DATA = {
       leituras: [
         { data: "2026-10-14", horas: 5651 },
         { data: "2026-11-04", horas: 6149, carga: 6148, partidas: 449 },
-        { data: "2026-11-10", horas: 6181 }   // OS 5878
+        { data: "2026-11-10", horas: 6181 },  // OS 5878
+        { data: "2026-12-22", horas: 6181, carga: 6179 }   // OS 6054
       ] },
     { id: "C3", tag: "CPS-14Q003", cor: "#16a34a", modelo: "GA110VSD+", serie: "BQR145196",
       leituras: [

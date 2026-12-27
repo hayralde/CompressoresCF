@@ -42,7 +42,7 @@
   }
   function rate(c, d) {
     if (c.novo) return S.c4.horasDia != null && S.c4.horasDia !== "" ? +S.c4.horasDia : D.horasPorDia;
-    if (d > parse(D.bloqueioDesde || "2026-11-10") && algumBloq()) return bloq(c) ? 0 : D.horasPorDia;
+    if (d > parse(D.bloqueioDesde || "2026-11-10")) return bloq(c) ? 0 : D.horasPorDia;
     var w = weekFor(d);
     if (!w) return d > parse(D.rodizio[D.rodizio.length - 1].fim) ? D.horasPorDia : 0;
     return w.on.indexOf(c.id) >= 0 ? D.horasPorDia : 0;
@@ -185,18 +185,6 @@
         why: t.per + ". Registro: " + t.reg + "." + (rotSem(t) ? " Sem execução registrada: se já foi feito, marque Feito para começar a contar daqui." : ""),
         act: { t: "rot", keys: ids.map(function (id) { return t.id + ":" + id; }) } });
     });
-    // 5) próxima troca do rodízio
-    for (i = 1; i < D.rodizio.length; i++) {
-      var w = D.rodizio[i], pv = D.rodizio[i - 1];
-      if (JSON.stringify(w.on) === JSON.stringify(pv.on) || S.exec["rod:" + w.n] || parse(w.fim) < today) continue;
-      if (diff(parse(w.ini), today) <= 45) {
-        var base = D.compressores.filter(function (c) { return !c.novo; });
-        var off = base.filter(function (c) { return w.on.indexOf(c.id) < 0; }).map(tagC);
-        out.push({ k: "rod", when: parse(w.ini), lbl: "Em", what: "Trocar o rodízio: ligar " + w.on.map(function (id) { return tagC(cmpById(id)); }).join(" e ") + (off.length ? ", descansa " + off.join(", ") : ""),
-          ids: base.map(function (c) { return c.id; }), who: "Operação", link: "#grafico", why: "Semana " + w.n + ". " + w.obs, act: { t: "rod", n: w.n } });
-      }
-      break;
-    }
     out.sort(function (a, b) { return ((b.urg ? 1 : 0) - (a.urg ? 1 : 0)) || (a.when - b.when) || (ord[a.k] - ord[b.k]); });
     return out;
   }
@@ -270,7 +258,7 @@
       else if (bloq(c)) { chip = '<span class="chip bad">BLOQUEADO</span>'; hrs = sim ? (sim.estimado ? "~" : "") + fmtN(sim.horasHoje) : "—"; sub = c.bloqueio.motivo; }
       else if (!sim) { chip = '<span class="chip off">SEM LEITURA</span>'; hrs = "—"; sub = "Lance a leitura"; }
       else {
-        var lig = algumBloq() ? true : w ? w.on.indexOf(c.id) >= 0 : true;
+        var lig = true;   // desde 10/11 todos trabalham 24 h/dia (sem rodízio)
         chip = lig ? '<span class="chip on">LIGADO</span>' : '<span class="chip off">DESCANSA</span>';
         hrs = (sim.estimado ? "~" : "") + fmtN(sim.horasHoje);
         sub = sim.data8000 ? "8000 h em " + br(sim.data8000) + " · faltam " + fmtN(Math.max(0, D.metaHoras - sim.horasHoje)) + " h" : "Sem data de 8000 h";
@@ -315,7 +303,7 @@
       } else if (!sim) {
         chip = '<span class="chip off">SEM LEITURA</span>'; hrs = "—"; linha = "Lance a leitura";
       } else {
-        var lig = algumBloq() ? true : w ? w.on.indexOf(c.id) >= 0 : true;
+        var lig = true;   // desde 10/11 todos trabalham 24 h/dia (sem rodízio)
         chip = lig ? '<span class="chip on">LIGADO</span>' : '<span class="chip off">DESCANSA</span>';
         hrs = (sim.estimado ? "~" : "") + fmtN(sim.horasHoje) + " h";
         linha = sim.data8000 ? "8000 h em " + brs(sim.data8000) + " · faltam " + fmtN(Math.max(0, D.metaHoras - sim.horasHoje)) + " h" : "—";
@@ -577,7 +565,7 @@
   var mostrarPassadas = false;
   function renderRod() {
     var base = D.compressores.filter(function (c) { return !c.novo; });
-    var avisoRod = algumBloq() ? '<div class="note" style="margin:0 0 10px"><b>Rodízio suspenso.</b> ' + D.compressores.filter(bloq).map(tagC).join(", ") + ' está bloqueado; a projeção considera os demais compressores ligados direto até a liberação. As semanas abaixo são o plano antigo.</div>' : "";
+    var avisoRod = '<div class="note" style="margin:0 0 10px"><b>Rodízio não aplicado.</b> Desde 10/11/2026 a projeção considera os compressores ligados 24 h/dia.' + (algumBloq() ? ' Bloqueado: ' + D.compressores.filter(bloq).map(tagC).join(", ") + '.' : '') + '</div>';
     $("#rod").innerHTML = avisoRod + D.rodizio.map(function (w) {
       var past = parse(w.fim) < today, now = today >= parse(w.ini) && today <= parse(w.fim);
       var pills = base.map(function (c) {
