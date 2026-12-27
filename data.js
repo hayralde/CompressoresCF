@@ -149,7 +149,7 @@ window.DATA = {
   pecasExec: { "980739": "2026-12-22", "962997": "2026-11-11", "962998": "2026-11-11", "962489": "2026-11-11" },
   achados: [
     { id: "c2vt", cmp: "C2", urg: true, t: "Ventilador principal com bobinas abertas; o compressor desarmou por temperatura (120 °C) e está BLOQUEADO e fora de operação desde 11/11 (OS 5878)", sit: "feito", pecaId: "980739", ref: "ventilador principal substituído em 22/12/2026 e C2 deixado em operação (OS 6054)" },
-    { id: "c2mg", cmp: "C2", t: "A mangueira de descarga do C2 foi retirada e instalada no compressor 04. O C2 está sem ela", sit: "feito", ref: "mangueira de descarga substituída em 22/12/2026 (OS 6054)" },
+    { id: "c2mg", cmp: "C2", t: "A mangueira de descarga do C2 foi retirada e instalada no compressor 04. O C2 está sem ela", sit: "feito", ref: "mangueira de descarga substituída em 22/12/2026 (OS 6054); aparentemente é a nova, da garantia (a confirmar)" },
     { id: "q15", cmp: "C4", t: "O C4 desarmou por sobrecarga do ventilador (11/11). O ajuste do relé Q15 estava em 5 A e foi para 6 A; o manual pede 8,0 A", sit: "feito", ref: "disjuntor motor ajustado conforme o manual (8,0 A), informado pelo PCM; resolve o problema. Data do ajuste não informada" },
     { id: "tmp",  cmp: "C1,C2", t: "Desarmes por temperatura do elemento: C1 em 05/11 (trabalhando a 108 °C com ambiente de 40 °C) e C2 em 10/11 (120 °C). Resfriadores e ar sujos", sit: "feito", ref: "limpeza executada pela Climavolts em 12/11/2026 no C1, C2 e C3 (informado pelo PCM). Em 06/11 o radiador do C1 e do C2 estava muito sujo" },
     { id: "c1sb", cmp: "C1", t: "Smartbox queimada e dreno automático do trocador de calor queimado", sit: "feito", ref: "trocados em 11/11/2026 (OS 5880); antena Smartbox conectada à rede" },
@@ -200,13 +200,13 @@ window.DATA = {
 
   // Situação do compressor 04 (fonte: grupo com o fornecedor, até 03/11/2026)
   c4: {
-    status: "Em operação com mangueira provisória",
-    resumo: "Colocado no sistema depois de 05/11, com a mangueira de descarga provisória (a Supertec confirmou que pode operar com acompanhamento constante). Em 11/11 a Supertec instalou nele a mangueira de descarga do C2. A mangueira original da garantia será entregue pela fábrica, ainda sem data.",
+    status: "Em operação",
+    resumo: "Colocado no sistema depois de 05/11, com a mangueira de descarga provisória (a Supertec confirmou que pode operar com acompanhamento constante). Em 11/11 a Supertec instalou nele a mangueira de descarga do C2. Em 22/12 o C2 recebeu mangueira nova, aparentemente a da garantia (a confirmar).",
     previsao: "",   // sem data: a fábrica enviará a mangueira por garantia, ainda sem prazo (informado pelo PCM)
     inicio: "2026-11-06",   // entrada em operação, informada pelo PCM
     feitos: { lib: { done: true, date: "2026-11-06" } },
     pendencias: [
-      { id: "mang",  nome: "Receber a mangueira de descarga original (garantia)", resp: "Fábrica / Supertec", nota: "Entrega por garantia, ainda sem data. A primeira enviada pela fábrica veio errada. Enquanto não chega, o C4 usa a mangueira que era do C2." },
+      { id: "mang",  nome: "Confirmar a mangueira de descarga da garantia", resp: "Supertec", nota: "A mangueira instalada no C2 em 22/12 (OS 6054) é aparentemente a nova, da garantia. Se for, o C4 fica com a que era do C2 e esta pendência se encerra." },
       { id: "supo",  nome: "Receber o suporte do motor e elemento definitivo (garantia)", resp: "Fábrica / Supertec", nota: "Hoje está com reparo paliativo (soldado)." },
       { id: "inst",  nome: "Instalar a mangueira original e prender o motor ao chassi", resp: "Supertec", nota: "Com a mangueira provisória não foi possível fixar o motor." },
       { id: "oleo",  nome: "Repor o óleo / lubrificação", resp: "Supertec", nota: "Era o que faltava após o teste de 29/10." },

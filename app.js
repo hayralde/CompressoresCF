@@ -297,7 +297,7 @@
       var c = inf.c, sim = inf.sim, cor = "var(--c" + (inf.idx + 1) + ")", chip, linha, hrs;
       if (c.novo && !c4St("lib").done) {
         chip = '<span class="chip warn">STAND-BY</span>'; hrs = "—";
-        linha = "Aguarda mangueira original (" + (D.c4.previsao ? brs(parse(D.c4.previsao)) : "sem data") + ")";
+        linha = "Confirmar mangueira da garantia";
       } else if (bloq(c)) {
         chip = '<span class="chip bad">BLOQUEADO</span>'; hrs = (sim.estimado ? "~" : "") + fmtN(sim.horasHoje) + " h"; linha = c.bloqueio.motivo;
       } else if (!sim) {
@@ -517,7 +517,7 @@
     var prev = !c4.previsao ? '' : dias >= 0 ? 'faltam ' + dias + ' dias' : 'passou há ' + (-dias) + ' dias, confirmar com o fornecedor';
     $("#c4Box").innerHTML = c4Plano() + '<div class="grid2"><div class="card"><div class="cmp-top"><h3 style="margin:0">' + esc(D.compressores[3].tag) + '</h3><span class="chip warn">' + esc(c4.status.toUpperCase()) + '</span></div>' +
       '<p class="muted" style="margin-top:10px">' + esc(c4.resumo) + '</p>' +
-      '<div class="note" style="margin:0 0 12px"><b>Mangueira original (garantia):</b> ' + (c4.previsao ? 'faturamento previsto em ' + br(parse(c4.previsao)) + ' (' + prev + ').' : 'sem data de entrega informada pela fábrica.') + '</div>' +
+      '<div class="note" style="margin:0 0 12px"><b>Mangueira original (garantia):</b> ' + (c4.previsao ? 'faturamento previsto em ' + br(parse(c4.previsao)) + ' (' + prev + ').' : 'aparentemente entregue e instalada no C2 em 22/12/2026 (a confirmar).') + '</div>' +
       '<label style="margin-top:14px">Horas por dia (padrão 24, como os outros)<input type="number" min="0" max="24" inputmode="numeric" value="' + (S.c4.horasDia != null ? S.c4.horasDia : D.horasPorDia) + '" data-c4h></label>' +
       '<p class="muted" style="margin-top:6px">Sem leitura do horímetro, a projeção parte de 0 h na data da partida.</p></div></div>';
   }
