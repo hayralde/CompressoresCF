@@ -174,6 +174,46 @@ window.DATA = {
     { id: "laudo", rastrear: false, nome: "Relatório técnico anual", acao: "Receber da Supertec o relatório técnico anual dos compressores", dias: 365, per: "Anual", resp: "Manutenção", reg: "Laudo arquivado", fonte: "Plano (PMOC)" }
   ],
 
+  // Setor Armazém (fontes: pasta Armazém — ordens de compra, propostas, fotos e manual IR)
+  armazem: {
+    sugestaoDias: 180,   // periodicidade SUGERIDA para os de pistão: não há manual deles na pasta (a confirmar)
+    compressores: [
+      { id: "D001", tag: "CPS-12D001", nome: "Pistão · armazém de grãos", porTempo: true, ultima: "",
+        pend: [],
+        compras: [
+          "OC 106686 (Supernova, 27/10/2026): mão de obra, deslocamento e manômetro 1/4\" 240 lb",
+          "OC 107256 (Supertec, 06/11/2026): 3 filtros de ar"
+        ] },
+      { id: "D002", tag: "CPS-12D002", nome: "Pistão · filtro de manga", porTempo: true, ultima: "",
+        pend: [],
+        compras: [
+          "OC 105936 (Supertec, 22/10/2026): mão de obra, 6 L de óleo ISO 100, visor de nível, pressostato, 3 filtros de ar e válvula de segurança 175 lb",
+          "OC 106855 (Supernova, 29/10/2026): manômetro 1/4\" 240 lb"
+        ] },
+      { id: "P003", tag: "Parafuso 003", nome: "Parafuso · Ingersoll Rand RSu11i", porTempo: false,
+        pend: [
+          { id: "hor",  t: "Informar o horímetro ao PCM" },
+          { id: "rev",  t: "Confirmar a data de partida e se a 1ª revisão (2.000 h ou 6 meses) já foi feita" },
+          { id: "tag",  t: "Confirmar o TAG do equipamento" }
+        ],
+        compras: [] }
+    ],
+    ficha: {
+      D001: ["Compressor de pistão, sem horímetro: manutenção por tempo"],
+      D002: ["Compressor de pistão, sem horímetro: manutenção por tempo"],
+      P003: ["Modelo RSU11i-A130 TAS, série BR253141, fabricado em 01/2026", "15 HP, 380 V, 22 A, 59 cfm, pressão máxima 130 psi", "Vaso Rotamil 270 L, PMTA 10,5 bar, série 19199146-001, NR-13 categoria V"]
+    },
+    planoParafuso: [
+      ["Diariamente", "Nível de óleo e dreno do separador de condensado"],
+      ["Semanalmente", "Bloqueios no pré-filtro e nos trocadores de calor"],
+      ["2.000 h ou 6 meses", "Trocar filtro de ar, filtro de óleo e elemento separador; analisar o óleo; inspecionar pré-filtro, filtro do painel e correia"],
+      ["4.000 h", "Trocar pré-filtro e filtro do painel elétrico; graxa do motor, se aplicável"],
+      ["8.000 h", "Trocar o óleo"],
+      ["12.000 h", "Trocar a correia"],
+      ["Fonte", "Etiqueta de manutenção do equipamento e manual IR 47890421"]
+    ]
+  },
+
   compressores: [
     { id: "C1", tag: "CPS-14Q001", cor: "#0f172a", modelo: "GA110VSD+", serie: "BQR144249",
       leituras: [

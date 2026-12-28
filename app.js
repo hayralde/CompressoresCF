@@ -122,7 +122,7 @@
     return null;
   }
   function addAnos(d, n) { return new Date(d.getFullYear() + n, d.getMonth(), d.getDate()); }
-  var curto = function (id) { return cmpById(id).id; };
+  var curto = function (id) { return id; };
 
   /* ---------- o que fazer: uma linha por assunto ---------- */
   function tarefas() {
@@ -204,7 +204,7 @@
       linha("Fonte", M.fonte + ". Com óleo Roto Xtend Duty, óleo e filtro de óleo ficam só no Serviço B."));
   }
   function telaInicio() {
-    return '<h2>Compressores</h2><div class="box">' + INF.map(function (i) { return cartao(i, true); }).join("") + '</div>' +
+    return setores(0) + '<h2>Compressores</h2><div class="box">' + INF.map(function (i) { return cartao(i, true); }).join("") + '</div>' +
       '<h2>O que fazer</h2>' + lista(tarefas(), "Nada pendente.") + referencia();
   }
 
@@ -261,17 +261,59 @@
     return h;
   }
 
+  /* ---------- setor Armazém ---------- */
+  var A = D.armazem;
+  function arById(id) { return A.compressores.filter(function (c) { return c.id === id; })[0]; }
+  function arUltima(c) { var v = S.exec["arm:prev:" + c.id] || c.ultima; return v ? parse(v) : null; }
+  function arTarefas() {
+    var out = [];
+    A.compressores.forEach(function (c) {
+      if (c.porTempo) {
+        var u = arUltima(c), d = u ? addDays(u, A.sugestaoDias) : null;
+        if (!d || diff(d, today) <= 30) out.push({ t: u ? "Preventiva" : "Confirmar se a revisão comprada foi executada", ids: [c.id], d: d, nota: "sem data registrada", act: { t: "rot", keys: ["arm:prev:" + c.id] } });
+      }
+      c.pend.forEach(function (p) {
+        var k = "arm:" + p.id + ":" + c.id;
+        if (!S.exec[k]) out.push({ t: p.t, ids: [c.id], d: null, act: { t: "rot", keys: [k] } });
+      });
+    });
+    return out;
+  }
+  function arCartao(c, i, link) {
+    var u = c.porTempo && arUltima(c);
+    var txt = !c.porTempo ? "Revisão a cada 2.000 h ou 6 meses · sem leitura" : u ? "Próxima preventiva em " + br(addDays(u, A.sugestaoDias)) : "Sem data da última preventiva";
+    return '<a class="cmp" style="--cc:var(--c' + (i + 1) + ')"' + (link ? ' href="#' + c.id + '"' : '') + '><b>' + c.id + '</b><span class="st muted">' + esc(c.porTempo ? "POR TEMPO" : "POR HORAS") + '</span><span class="h">' + (c.porTempo ? "" : "— h") + '</span><small>' + esc(c.nome + " · " + txt) + '</small></a>';
+  }
+  function setores(atual) {
+    return '<nav class="tabs"><a href="#"' + (atual ? '' : ' class="on"') + '>Casa de Força</a><a href="#armazem"' + (atual ? ' class="on"' : '') + '>Armazém</a></nav>';
+  }
+  function telaArmazem() {
+    return setores(1) + '<h2>Compressores</h2><div class="box">' + A.compressores.map(function (c, i) { return arCartao(c, i, true); }).join("") + '</div>' +
+      '<h2>O que fazer</h2>' + lista(arTarefas(), "Nada pendente.");
+  }
+  function telaAr(c) {
+    var id = c.id;
+    var h = '<a class="back" href="#armazem">← Armazém</a><div class="box">' + arCartao(c, A.compressores.indexOf(c), false) + '</div>' +
+      '<h2>O que fazer neste compressor</h2>' + lista(arTarefas().filter(function (x) { return x.ids[0] === id; }), "Nada pendente.") + '<h2>Consultar</h2>';
+    if (c.porTempo) h += bloco("Periodicidade", linha("Sugestão: a cada 6 meses (a confirmar)", "Não há manual deste compressor na pasta."));
+    else h += bloco("Plano do fabricante", A.planoParafuso.map(function (p) { return linha(p[0], p[1]); }).join(""));
+    if (c.compras.length) h += bloco("Compras", c.compras.map(function (t) { return linha("", t); }).join(""));
+    var hist = (S.log || []).filter(function (x) { return x.ids && x.ids.indexOf(id) >= 0; });
+    if (hist.length) h += bloco("Histórico", hist.map(function (e) { return linha(br(parse(e.d)), e.t); }).join(""));
+    return h + bloco("Ficha", A.ficha[id].map(function (t) { return linha("", t); }).join(""));
+  }
+
   /* ---------- render e eventos ---------- */
   function render() {
     INF = info(); LISTA = [];
     var dias = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
     $("#hoje").textContent = dias[today.getDay()] + ", " + br(today);
     var app = $("#app"), abertos = [].map.call(app.querySelectorAll("details[open]"), function (d) { return d.dataset.k; });
-    var c = cmpById(location.hash.slice(1));
-    app.innerHTML = c ? telaCmp(c) : telaInicio();
+    var h = location.hash.slice(1), c = cmpById(h), ar = arById(h);
+    app.innerHTML = c ? telaCmp(c) : ar ? telaAr(ar) : h === "armazem" ? telaArmazem() : telaInicio();
     [].forEach.call(app.querySelectorAll("details"), function (d) { if (abertos.indexOf(d.dataset.k) >= 0) d.open = true; });
     var ult = INF.map(function (i) { return i.sim ? i.sim.leitura.data : ""; }).sort().pop();
-    $("#foot").textContent = "Última leitura: " + br(parse(ult)) + ". Horas com ~ são estimativa a 24 h/dia. O que você marca fica salvo só neste aparelho.";
+    $("#foot").textContent = (ar || h === "armazem" ? "" : "Última leitura: " + br(parse(ult)) + ". Horas com ~ são estimativa a 24 h/dia. ") + "O que você marca fica salvo só neste aparelho.";
   }
   var antes = null, timer;
   function marcar(fn) {
